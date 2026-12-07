@@ -405,7 +405,7 @@ sub('NUS module · Mar – Apr 2024',
     'Mar – Apr 2024')
 sub('<div class="mrow"><b>Movie recommendation system</b><span>Collaborative, content-based (SBERT), neural and LSTM recommenders. Python, scikit-learn, pandas.</span><span class="m">Jan – Apr 2025</span></div>',
     '''<div class="mrow mrow-fold"><b>Movie recommendation system</b><span>Recommender models from collaborative filtering to neural CF and LSTMs.
-    <div class="tags"><span>Python</span><span>scikit-learn</span><span>SBERT</span><span>pandas</span></div></span><span class="m">Jan – Apr 2025 · <a href="https://github.com/eesean/movies-recommendation-system" rel="noopener" target="_blank">Team repo</a></span>
+    <div class="tags"><span>Python</span><span>scikit-learn</span><span>SBERT</span><span>pandas</span></div></span><span class="m">Jan – Apr 2025 · <a href="https://github.com/eesean/movies-recommendation-system" rel="noopener" target="_blank">Team repo</a> · <a href="https://claude.ai/artifact/PgoWzZj1EdckhLQ8hvgPzV" rel="noopener" target="_blank">How it works</a></span>
     <div class="fold">
         <input type="checkbox" id="fold-movie" class="fold-toggle">
         <label class="fold-label" for="fold-movie"><span class="closed">Show details</span><span class="opened">Hide details</span></label>
@@ -544,7 +544,8 @@ if src.count('</script>\n</body>')!=1:
 motion_js = open('tools/motion.js').read()
 theme_js = open('tools/theme.js').read()
 sections_js = open('tools/sections.js').read()
-src = src.replace('</script>\n</body>', video_js + '\n' + motion_js + '\n' + theme_js + '\n' + sections_js + '\n</script>\n</body>', 1)
+contact_js = open('tools/contact.js').read()
+src = src.replace('</script>\n</body>', video_js + '\n' + motion_js + '\n' + theme_js + '\n' + sections_js + '\n' + contact_js + '\n</script>\n</body>', 1)
 
 exec(open('tools/v9.py').read())
 

@@ -353,7 +353,7 @@
     <div class="mrow mrow-fold"><b>Beijing property market</b><span>Tableau story of 2011–2017 prices.</span><span class="m">Mar – Apr 2024</span>
     <figure class="beijing-dash"><a href="/assets/beijing-dashboard-1280.jpg" target="_blank" rel="noopener" aria-label="Open the location analysis dashboard full size"><picture><source type="image/webp" srcset="/assets/beijing-dashboard-640.webp 640w, /assets/beijing-dashboard-1280.webp 1280w" sizes="(max-width:47.99rem) 100vw, 360px"><img src="/assets/beijing-dashboard-640.jpg" srcset="/assets/beijing-dashboard-640.jpg 640w, /assets/beijing-dashboard-1280.jpg 1280w" sizes="(max-width:47.99rem) 100vw, 360px" width="1280" height="720" loading="lazy" decoding="async" alt="Tableau dashboard from my Beijing property project: price per square metre across Beijing, a district map, and 2011–2017 price trends highlighting Xicheng (highest growth) and Shunyi (least risky)."></picture></a><figcaption>Location analysis dashboard, built in Tableau. Tap to open full size.</figcaption></figure></div>
     <div class="mrow mrow-fold"><b>Movie recommendation system</b><span>Recommender models from collaborative filtering to neural CF and LSTMs.
-    <div class="tags"><span>Python</span><span>scikit-learn</span><span>SBERT</span><span>pandas</span></div></span><span class="m">Jan – Apr 2025 · <a href="https://github.com/eesean/movies-recommendation-system" rel="noopener" target="_blank">Team repo</a></span>
+    <div class="tags"><span>Python</span><span>scikit-learn</span><span>SBERT</span><span>pandas</span></div></span><span class="m">Jan – Apr 2025 · <a href="https://github.com/eesean/movies-recommendation-system" rel="noopener" target="_blank">Team repo</a> · <a href="https://claude.ai/artifact/PgoWzZj1EdckhLQ8hvgPzV" rel="noopener" target="_blank">How it works</a></span>
     <div class="fold">
         <input type="checkbox" id="fold-movie" class="fold-toggle">
         <label class="fold-label" for="fold-movie"><span class="closed">Show details</span><span class="opened">Hide details</span></label>
@@ -891,6 +891,20 @@
     var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
     if(t) t.scrollIntoView();
   }
+})();
+
+// Email links: the address is put together here at runtime, so no address (and no mail URL
+// scheme) is ever written into the HTML or tracked files. Without JavaScript the links still
+// go to #contact.
+(function(){
+  var addr = ['bmok.bmok', 'gmail.com'].join('@');
+  var href = 'mail' + 'to:' + addr;
+  [].forEach.call(document.querySelectorAll('a[href="#contact"]'), function(a){
+    if(!/email/i.test(a.textContent)) return;
+    a.href = href;
+  });
+  var shown = document.querySelector('.contact .mail');
+  if(shown){ shown.href = href; shown.textContent = addr; }
 })();
 
 </script>

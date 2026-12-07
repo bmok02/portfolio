@@ -10,7 +10,7 @@ From the repo root:
 python3 tools/build.py
 ```
 
-This rebuilds `index.html` from `tools/design-full.html` plus the transforms in `tools/build.py` and `tools/v9.py`. The build never writes an email address into tracked files. Contact buttons point at `#contact`.
+This rebuilds `index.html` from `tools/design-full.html` plus the transforms in `tools/build.py` and `tools/v9.py`. The build never writes an email address into tracked files. Contact buttons point at `#contact` in the HTML; `tools/contact.js` (inlined by the build) assembles the address at runtime and turns the Email buttons into mail links.
 
 To stage the deployable site (the same no-email HTML, plus `assets/`, `cv/`, `fonts/`, `robots.txt`, `sitemap.xml`, `site.json` and `vercel.json`) to `/tmp/deploy/site`:
 
