@@ -9,6 +9,10 @@ Only the --no-email staged site is deployed, to the Vercel project brandon-mok.
 """
 import re,sys,os,shutil
 STAGE_SITE='--no-email' in sys.argv
+import hashlib
+def _v(path):  # content hash, so browsers refetch a changed stylesheet despite the cache headers
+    return hashlib.sha1(open(path,'rb').read()).hexdigest()[:10]
+CSS_V=_v('assets/styles.css'); FONTS_V=_v('fonts/fonts.css')
 PHOTO_TONE=''  # '' colour photo, '-ink' ink-toned (v9 hero)
 ABOUT_LEAD = 'I turn data and AI into products that drive meaningful change, from ETL pipelines to AI agents, with a focus on social good and sustainability.'
 src=open('tools/design-full.html').read()
@@ -52,8 +56,8 @@ head=f'''<!doctype html>
 <meta name="twitter:image" content="{U}/assets/og-image.png">
 <link rel="preload" href="/fonts/Fraunces-normal-3.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/InstrumentSans-normal-4.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/styles.css">
+<link rel="stylesheet" href="/fonts/fonts.css?v={FONTS_V}">
+<link rel="stylesheet" href="/assets/styles.css?v={CSS_V}">
 <script>try{{var c=localStorage.getItem("bm-theme-v2-css");if(c){{var s=document.createElement("style");s.id="ai-theme";s.textContent=c;document.head.appendChild(s)}}}}catch(e){{}}</script>
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">
