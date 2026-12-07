@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brandon Mok, Business Analytics and AI Automation</title>
+<meta name="description" content="Brandon Mok is an NUS Business Analytics student and AI Product Manager Intern at GovTech. Data and visualisation, AI automation and product management.">
+<meta property="og:title" content="Brandon Mok, Business Analytics and AI Automation">
+<meta property="og:description" content="NUS Business Analytics student and AI Product Manager Intern at GovTech. Case study: Tea Companion AI for Tea Chapter.">
+<meta property="og:type" content="profile">
+<!-- SWE: add canonical, og:url and og:image (1200x630) once the vercel.app URL exists. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Brandon Mok","jobTitle":"AI Product Manager Intern",
+ "worksFor":{"@type":"Organization","name":"GovTech Singapore"},
+ "alumniOf":{"@type":"CollegeOrUniversity","name":"National University of Singapore"},
+ "knowsAbout":["Business analytics","Data visualisation","AI automation workflows","Product management"],
+ "address":{"@type":"PostalAddress","addressCountry":"SG"},
+ "sameAs":["https://www.linkedin.com/in/brandon-mok/"]}
+</script>
+<!-- SWE: add GitHub profile URL to sameAs once Brandon confirms it (only the repo https://github.com/bmok02/tea-companion-ai is in master.md). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top"><b>BM</b>brandon-mok</a>
+    <nav class="sections" aria-label="Sections"><a href="#tea-case">Work</a><a href="#beyond">Beyond work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+    <div class="actions">
+      <label class="facts"><input type="checkbox" id="facts" role="switch"><span class="track" aria-hidden="true"></span><span>Just the facts</span></label>
+      <a class="link" href="https://www.linkedin.com/in/brandon-mok/">LinkedIn&nbsp;↗</a>
+      <a class="btn" href="#cv" download>Download CV <span class="arrow">↓</span></a>
+      <a class="btn primary" href="#contact">Email me</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <section class="hero" aria-labelledby="h1">
+    <div>
+      <p class="label">Dashboard · subject: me · data as of 4 Dec 2026</p>
+      <h1 id="h1">Brandon <em>Mok</em></h1>
+      <p class="deck"><strong>AI Product Manager Intern at GovTech.</strong> Final-year Business Analytics at NUS Computing. NUS Merit Scholar.</p>
+      <p class="aside-note">I use data and strategy to drive meaningful change, with a focus on social good and sustainability. Below is the evidence, and every figure comes from my CV or project reports. Click a tile to see the work behind it, or flip the switch for the plain version.</p>
+    </div>
+    <figure class="chart viz" aria-labelledby="gt">
+      <h2 id="gt">Where my time went · May 2025 → now</h2>
+      <div class="gantt" role="img" aria-label="Timeline: Aquarii BD May to July 2025, Synapxe January to July 2026, GovTech August 2026 to present.">
+        <a href="#aquarii">Aquarii BD</a><div class="lane"><div class="bar-seg" style="left:0;width:15%"></div></div>
+        <a href="#synapxe">Synapxe</a><div class="lane"><div class="bar-seg" style="left:40%;width:35%"></div></div>
+        <a href="#govtech">GovTech</a><div class="lane"><div class="bar-seg now" style="left:75%;width:20.5%"></div></div>
+        <div class="axis" aria-hidden="true"><span style="left:0">May ’25</span><span class="mid" style="left:40%;transform:translateX(-50%)">Jan ’26</span><span style="right:0">Dec ’26</span></div>
+      </div>
+      <figcaption>Three internships since May 2025. Red bar: where I am now.</figcaption>
+    </figure>
+  </section>
+
+  <section class="plain-only plain" aria-label="Plain summary">
+    <h2>What I do</h2>
+    <ul>
+      <li>Business analytics: data and visualisation (Tableau, SAP Analytics Cloud, Streamlit, Databricks, R)</li>
+      <li>AI automation workflows (agents, Claude skills, ETL automation)</li>
+      <li>Product management (AI Product Manager Intern, GovTech)</li>
+    </ul>
+    <h2>Where</h2>
+    <ul>
+      <li>GovTech, AI Product Manager Intern, Aug 2026 – present</li>
+      <li>Synapxe, Systems Analyst Intern, Jan 2026 – Jul 2026</li>
+      <li>Aquarii BD, Business Strategy and Development Intern, May 2025 – Jul 2025</li>
+      <li>NUS, BSc Business Analytics, 2023 – 2027 (Merit Scholar); exchange at University of Colorado Boulder</li>
+    </ul>
+    <h2>Featured</h2>
+    <ul><li><a href="#tea-case">Tea Companion AI for Tea Chapter</a>: bilingual brewing guide for about 58 teas; Next.js, Claude API, ElevenLabs</li></ul>
+  </section>
+
+  <div class="filters" role="group" aria-label="Filter tiles by skill">
+    <span class="label">Filter the data</span>
+    <button class="chip" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" aria-pressed="false" data-f="analytics">Business analytics</button>
+    <button class="chip" aria-pressed="false" data-f="ai">AI automation</button>
+    <button class="chip" aria-pressed="false" data-f="product">Product</button>
+  </div>
+
+  <section class="tiles viz" aria-label="Key figures and projects">
+    <a class="tile feature" id="tea" href="#tea-case" data-s="product ai">
+      <span class="label">Featured product story · Tea Chapter</span>
+      <span class="big">~58</span>
+      <p class="what">teas in the knowledge base I scraped from Tea Chapter’s own catalogue, so Tea Companion’s answers stay grounded in the teahouse’s data. It started as a chatbot. Feedback from teammates and judges turned it into a guided, animated brewing ritual.</p>
+      <div class="flow" aria-label="Product path"><i>Chatbot</i><s>→</s><i>Feedback</i><s>→</s><i>Guided brewing</i></div>
+      <div class="tags"><span>Next.js</span><span>Claude API</span><span>ElevenLabs</span><span>Web Audio</span></div>
+      <span class="ph">[PLACEHOLDER: award wording, “Champions” or “Gold Team Winner”]</span>
+      <span class="open"><span>Open the case study</span><span>→</span></span>
+    </a>
+
+    <a class="tile" href="#govtech" data-s="product ai">
+      <span class="label">Now · Product + AI</span>
+      <span class="big">GovTech</span>
+      <p class="what">AI Product Manager Intern. Built and tested agents, Claude skills and applied ML tools; ran sessions to upskill teams on agentic workflows.</p>
+      <span class="src">Aug 2026 – present · source: CV</span>
+    </a>
+
+    <a class="tile" href="#synapxe" data-s="analytics ai">
+      <span class="label">Analytics · automation</span>
+      <div class="flow" aria-label="Pipeline"><i>AWS S3</i><s>→</s><i>Databricks</i><s>→</s><i>Tableau</i></div>
+      <p class="what">End-to-end ETL pipeline at Synapxe, replacing a manual extract-and-present process.</p>
+      <span class="src">Jan – Jul 2026 · source: CV</span>
+    </a>
+
+    <a class="tile" href="#konvy" data-s="analytics">
+      <span class="label">Capstone · team result</span>
+      <div class="stat"><span class="big">28/28</span></div>
+      <p class="what">backlog items shipped by our 6-person team for Konvy. I built the store-check form, access levels and audit logs.</p>
+      <span class="src">Aug – Nov 2026 · source: capstone report</span>
+    </a>
+
+    <a class="tile" href="#education" data-s="analytics">
+      <span class="label">Education</span>
+      <div class="stat"><span class="big">4.47</span><span class="unit">CGPA</span></div>
+      <p class="what">BSc Business Analytics, NUS Computing, 2023 – 2027. Merit Scholar.</p>
+      <span class="ph">[PLACEHOLDER: GPA scale + OK to publish]</span>
+    </a>
+  </section>
+
+  <section class="pillars viz" aria-labelledby="pl">
+    <h2 id="pl">Three things I’m good for, in order</h2>
+    <div class="prow"><span class="n">01</span><h3>Business analytics</h3><p>Data and visualisation, with Tableau, SAP Analytics Cloud, Databricks and R. Streamlit when it needs to ship as an app.</p></div>
+    <div class="prow"><span class="n">02</span><h3>AI automation workflows</h3><p>Agents, Claude skills and ETL pipelines that take manual extraction and reporting off people’s plates.</p></div>
+    <div class="prow"><span class="n">03</span><h3>Product management</h3><p>Requirements first, then the build: AI Product Manager Intern at GovTech, and the product story behind Tea Companion.</p></div>
+  </section>
+</div>
+<section class="band" id="tea-case" aria-labelledby="tea-h" style="scroll-margin-top:64px">
+  <div class="wrap">
+    <article class="case first">
+      <div class="case-side">
+        <span class="sec-n">Lead case study</span>
+        <dl class="meta">
+          <div><dt>For</dt><dd>Tea Chapter (茶渊), Singapore’s oldest traditional Chinese teahouse</dd></div>
+          <div><dt>Challenge</dt><dd>Singapore Hokkien Huay Kuan’s Heritage Re-Imagined Challenge 2026</dd></div>
+          <div><dt>When</dt><dd>[PLACEHOLDER: start month, Mar or Apr] – Nov 2026</dd></div>
+          <div><dt>My role</dt><dd>[PLACEHOLDER: role title; sources differ]</dd></div>
+          <div><dt>Stack</dt><dd>Next.js, TypeScript, Claude API, ElevenLabs, Web Audio API, Web Speech API, Vercel</dd></div>
+        </dl>
+      </div>
+      <div>
+        <div class="h2w"><h2 id="tea-h">Tea Companion AI: from a chatbot to a guided brewing ritual</h2></div>
+        <p class="lede">A bilingual web app that guides home brewers through about 58 teas with timed, personalised, animated brew steps.</p>
+
+        <div class="blk"><h3><b>01</b>The problem</h3><div>
+          <p>The brief: help young people discover traditional Chinese tea by making home brewing simple, calming and fun.</p>
+          <p>Answers are grounded in Tea Chapter’s own data: the app uses the teahouse’s own catalogue and history.</p>
+        </div></div>
+
+        <div class="blk"><h3><b>02</b>Requirements gathering</h3><div>
+          <table class="vtable">
+            <thead><tr><th scope="col">Version</th><th scope="col">What it was</th><th scope="col">What changed it</th></tr></thead>
+            <tbody>
+              <tr><td>v1</td><td>A chatbot.</td><td>Feedback from teammates and the first round of judges.</td></tr>
+              <tr><td>v2</td><td>A guided, visual brewing experience.</td><td>Became the product: animated, step-by-step scenes matched to the user’s teaware and tea format.</td></tr>
+            </tbody>
+          </table>
+          <p class="sidenote" style="margin-top:12px"><span class="ph">[PLACEHOLDER: how requirements were gathered: who you spoke to, how many people, what they said]</span></p>
+          <p class="sidenote"><span class="ph">[PLACEHOLDER: the 3 requirements you wrote down before building]</span></p>
+        </div></div>
+
+        <div class="blk"><h3><b>03</b>What I built</h3><div>
+          <dl class="ledger">
+            <dt>Guided brewing</dt><dd>Animated, step-by-step scenes, matched to the user’s teaware and tea format; timed, personalised steps.</dd>
+            <dt>Voice</dt><dd>Spoken narration in English and Chinese with a Singaporean voice (ElevenLabs), plus voice input (Web Speech API).</dd>
+            <dt>Sound</dt><dd>Ambient music generated live in the browser with the Web Audio API.</dd>
+            <dt>Companions</dt><dd>Brewing companions with their own personalities and voices, such as Tea Master, Hyrox Buddy and Study Pal.</dd>
+            <dt>Resilience</dt><dd>Brew state survives a page refresh, the screen stays on during brewing (Wake Lock API), and a first-visit guided tour.</dd>
+            <dt>Delivery</dt><dd>Next.js and TypeScript, deployed on Vercel with CI/CD; UI/UX refined with the Impeccable design package.</dd>
+          </dl>
+          <div class="shots">
+            <div class="shot" role="img" aria-label="Placeholder for a chat screenshot">[PLACEHOLDER: screenshot, chat with a companion]</div>
+            <div class="shot" role="img" aria-label="Placeholder for a guided brewing screenshot">[PLACEHOLDER: screenshot, guided brewing scene]</div>
+          </div>
+        </div></div>
+
+        <div class="blk"><h3><b>04</b>The AI chatbot</h3><div>
+          <div class="pipe" aria-label="Data path">
+            <div class="node">Tea Chapter website<small>public catalogue</small></div><div class="join"><span>→</span></div>
+            <div class="node">Knowledge base<small>about 58 teas</small></div><div class="join"><span>→</span></div>
+            <div class="node">Claude (Anthropic API)<small>streaming server-side route</small></div><div class="join"><span>→</span></div>
+            <div class="node">Answer<small>read aloud as it streams</small></div>
+          </div>
+          <p>I scraped the teahouse’s website into a structured knowledge base of about 58 teas. It grounds Claude’s answers in Tea Chapter’s own catalogue and history.</p>
+          <p>Claude is called through a streaming server-side API route, and chat replies are read aloud as they stream in.</p>
+        </div></div>
+
+        <div class="blk"><h3><b>05</b>Outcome</h3><div>
+          <ul>
+            <li>Built, deployed and live on Vercel; code on GitHub.</li>
+            <li>Pitched to a panel of five “Sharks” at the SHHK Final Showdown and won unanimous investment approval from all five.</li>
+            <li>Award: <span class="ph">[PLACEHOLDER: wording, “Champions” or “Gold Team Winner”]</span></li>
+            <li><span class="ph">[PLACEHOLDER: usage or feedback numbers, only if you have them]</span></li>
+          </ul>
+          <div class="cta">
+            <a class="btn primary" href="https://tea-companion-ai.vercel.app/">Open the live app <span class="arrow">↗</span></a>
+            <a class="btn" href="https://github.com/bmok02/tea-companion-ai">View the code <span class="arrow">↗</span></a>
+          </div>
+        </div></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="wrap">
+  <article class="case" id="govtech" aria-labelledby="gt-h">
+    <div class="case-side">
+      <span class="sec-n">Product + AI</span>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>AI Product Manager Intern</dd></div>
+        <div><dt>Where</dt><dd>GovTech, Singapore (onsite)</dd></div>
+        <div><dt>When</dt><dd>Aug 2026 – present</dd></div>
+        <div><dt>Team</dt><dd>AI &amp; Digital Governance, Product</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="h2w"><h2 id="gt-h">GovTech</h2></div>
+      <p class="lede">Building and testing AI-driven solutions to advance responsible AI.</p>
+      <div class="blk"><h3><b>01</b>What I do</h3><ul>
+        <li>Built and tested AI-driven solutions (agents, Claude skills and applied ML tools) to advance responsible AI.</li>
+        <li>Facilitated innovation sessions and curated resources to upskill teams on AI tools, prompting techniques and agentic workflows, driving a culture of experimentation.</li>
+        <li>Applied AI engineering skills and Systems Thinking to solve real business problems.</li>
+      </ul></div>
+      <div class="blk"><h3><b>02</b>Outcome</h3><div><p><span class="ph">[PLACEHOLDER: one outcome or deliverable you are allowed to name publicly, no numbers unless confirmed]</span></p></div></div>
+    </div>
+  </article>
+
+  <article class="case" id="synapxe" aria-labelledby="sy-h">
+    <div class="case-side">
+      <span class="sec-n">Analytics + automation</span>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Systems Analyst Intern</dd></div>
+        <div><dt>Where</dt><dd>Synapxe, Singapore (onsite)</dd></div>
+        <div><dt>When</dt><dd>Jan 2026 – Jul 2026</dd></div>
+        <div><dt>Stack</dt><dd>AWS S3, Databricks, Tableau</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="h2w"><h2 id="sy-h">An ETL pipeline from S3 to dashboard</h2></div>
+      <p class="lede">An end-to-end automation that replaced a manual data extraction and presentation process.</p>
+      <div class="pipe" aria-label="Pipeline">
+        <div class="node">AWS S3<small>source data</small></div><div class="join"><span>→</span></div>
+        <div class="node">Databricks<small>transform</small></div><div class="join"><span>→</span></div>
+        <div class="node">Tableau<small>present</small></div>
+      </div>
+      <div class="blk"><h3><b>01</b>What I did</h3><ul>
+        <li>Developed an end-to-end ETL automation pipeline, integrating data from AWS S3 → Databricks → Tableau, reducing the manual data extraction and presentation process.</li>
+        <li>Engaged with stakeholder entities to monitor cloud system usage, producing utilisation reports and maintaining project documentation.</li>
+      </ul></div>
+      <div class="blk"><h3><b>02</b>Outcome</h3><div><p><span class="ph">[PLACEHOLDER: hours or % saved, only if you can state it]</span></p></div></div>
+    </div>
+  </article>
+
+  <article class="case" id="konvy" aria-labelledby="kv-h">
+    <div class="case-side">
+      <span class="sec-n">Analytics · capstone</span>
+      <dl class="meta">
+        <div><dt>Module</dt><dd>BT4103 Business Analytics Capstone, NUS</dd></div>
+        <div><dt>Client</dt><dd>Konvy International Co., Ltd, a health and beauty retailer in the Philippines, Malaysia and Thailand</dd></div>
+        <div><dt>When</dt><dd>14 Aug – 13 Nov 2026 (13 weeks)</dd></div>
+        <div><dt>My role</dt><dd>Developer, Group 1</dd></div>
+        <div><dt>Stack</dt><dd>Streamlit, Supabase, GitHub Actions, Figma</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="h2w"><h2 id="kv-h">Konvy Retail Management Platform</h2></div>
+      <p class="lede">A 6-person Scrum team built a retail management platform for Konvy’s teams.</p>
+      <div class="stats" role="group" aria-label="Team results">
+        <div><b>28/28</b><span>backlog items completed (team)</span></div>
+        <div><b>6</b><span>people on the Scrum team</span></div>
+        <div><b>~580</b><span>stores in one database (team)</span></div>
+        <div><b>~590</b><span>products in one database (team)</span></div>
+      </div>
+      <div class="blk"><h3><b>01</b>What I built</h3><div>
+        <p>The store check form and the initial base platform, access levels, store-check edit history and audit logs.</p>
+        <ul>
+          <li>The store check form is a mobile form that records shelf counts, damage reports with comments, and time-stamped photos.</li>
+          <li>Each user has a login, a role and a region, enforced in the database with Supabase row-level security. Every change to shared data is logged.</li>
+        </ul>
+      </div></div>
+      <div class="blk"><h3><b>02</b>Scope note</h3><div><p>These results belong to the team. The platform covers the Philippines and Malaysia and was deployed for Konvy’s teams. Forecasting was another group’s work.</p></div></div>
+    </div>
+  </article>
+
+  <article class="case" id="aquarii" aria-labelledby="aq-h">
+    <div class="case-side">
+      <span class="sec-n">Strategy + design</span>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Business Strategy and Development Intern</dd></div>
+        <div><dt>Where</dt><dd>Aquarii BD, Phnom Penh, Cambodia (onsite)</dd></div>
+        <div><dt>When</dt><dd>May 2025 – Jul 2025</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="h2w"><h2 id="aq-h">Aquarii BD, Phnom Penh</h2></div>
+      <p class="lede">Emerging-market strategy, an ESG campaign for SMEs, and the website’s UI/UX, in Phnom Penh.</p>
+      <div class="blk"><h3><b>01</b>What I did</h3><ul>
+        <li>Exposure to Cambodia’s business landscape, deepening my understanding of emerging markets, stakeholder dynamics and cross-sector collaboration.</li>
+        <li>Spearheaded a campaign to promote the ESG Framework among SMEs, with in-depth research to shape programme guidelines and engagement strategies.</li>
+        <li>Designed UI/UX for the company’s website revamp and collaborated with external developers.</li>
+      </ul></div>
+    </div>
+  </article>
+
+  <section class="more" aria-labelledby="mb-h">
+    <h2 id="mb-h">More things I’ve built</h2>
+    <div class="mrow"><b>TurtleTrackr</b><span>Personal finance web app from an NUS final project: expense logging, savings goals, a spending dashboard, group accountability and hand-drawn turtle avatars. Vue 3, Pinia, Firebase.</span><span class="m"><a href="https://turtletrackr.web.app/">turtletrackr.web.app ↗</a></span></div>
+    <div class="mrow"><b>Beijing property market</b><span>Tableau data story on 2011–2017 price trends and policy changes, with recommendations on housing types and locations.</span><span class="m">NUS module · Mar – Apr 2024</span></div>
+    <div class="mrow"><b>Movie recommendation system</b><span>Collaborative, content-based (SBERT), neural and LSTM recommenders compared. Python, scikit-learn, pandas.</span><span class="m">Jan – Apr 2025</span></div>
+    <div class="mrow"><b>Thrive360</b><span>Hackathon platform for PSA employees, with a Gemini AI chatbot and mentor matching. I focused on user flow, interaction design and frontend.</span><span class="m">PSA CodeSprint 2024</span></div>
+    <div class="mrow"><b>LeafyList</b><span>Gamified task manager where completed tasks grow virtual trees. Figma, HTML, CSS, JavaScript, Firebase.</span><span class="m">NUS Orbital · Apr – Aug 2024</span></div>
+  </section>
+
+  <aside class="quest" id="side-quest" aria-labelledby="sq-h">
+    <div><span class="sec-n">Side quest</span><h2 id="sq-h">The AI agent team</h2></div>
+    <div>
+      <p>A hobby, kept small on purpose. I work mostly with Claude, run agents and skills, and automate my own workflows with plugins.</p>
+      <p><span class="ph">[PLACEHOLDER: one concrete example of a workflow you automated, optional]</span></p>
+    </div>
+  </aside>
+</div>
+
+<section class="soft beyond" id="beyond" aria-labelledby="bw-h">
+  <div class="wrap">
+    <div class="grid2">
+      <div>
+        <span class="sec-n">Off the clock</span>
+        <h2 id="bw-h">Beyond work</h2>
+        <p class="intro">A smaller log of exchange, mentoring and community work.</p>
+        <ul class="places" aria-label="Places"><li>Boulder, Colorado</li><li>Bangalore, India</li><li>Singapore</li></ul>
+      </div>
+      <ol class="log">
+        <li>
+          <span class="when">Semester 1, AY2025/26</span>
+          <span><b>Student exchange <span class="kind">exchange</span></b><span class="org">University of Colorado Boulder, Leeds School of Business</span></span>
+          <span><p>19.00 credits transferred back to NUS. I joined a hip-hop dance crew, took an African dance class and explored astronomy and sociology.</p>
+          <span class="ph">[PLACEHOLDER: months you were there, one line on what it changed for you]</span></span>
+        </li>
+        <li>
+          <span class="when">2023 – 2025<br><span class="ph">[PLACEHOLDER: year]</span></span>
+          <span><b>CAPT Kamal <span class="kind">outreach</span></b><span class="org">Youth Mentor, Programmes Member · College of Alice and Peter Tan</span></span>
+          <span><p>Community outreach project in Bangalore, India.</p>
+          <span class="ph">[PLACEHOLDER: what you did there, who it served, any number you can state]</span></span>
+        </li>
+        <li>
+          <span class="when">2023 – 2025<br><span class="ph">[PLACEHOLDER: dates]</span></span>
+          <span><b>CAPTSLAM Townsquare <span class="kind">mentoring</span></b><span class="org">Youth Mentor · College of Alice and Peter Tan</span></span>
+          <span><p>Mentorship for at-risk youth.</p>
+          <span class="ph">[PLACEHOLDER: what a session looked like, optional]</span></span>
+        </li>
+        <li>
+          <span class="when">Jul 2019 – Jan 2020</span>
+          <span><b>Tri-Generational Home Care Project <span class="kind">community</span></b><span class="org">Project Member, Singapore General Hospital</span></span>
+          <span><p>Collaborated with trained medical professionals on monthly home visits to support an elderly resident, and proposed home improvements to a panel at SGH.</p></span>
+        </li>
+        <li>
+          <span class="when">May – Jun 2019</span>
+          <span><b>Mental Wellness Campaign <span class="kind">campaign</span></b><span class="org">Student-initiated</span></span>
+          <span><p>Planned and ran a student-initiated campaign with an experiential room to spread awareness about mental health.</p></span>
+        </li>
+        <li>
+          <span class="when">Mar – Dec 2018</span>
+          <span><b>Student Guide <span class="kind">education</span></b><span class="org">Science Centre Singapore</span></span>
+          <span><p>Ran craft activities and explained the science behind them, to build interest in STEM.</p></span>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="skills" id="skills" aria-labelledby="sk-h">
+    <h2 id="sk-h">Skills, by pillar</h2>
+    <div class="srow"><h3><span>01</span>Analytics and visualisation</h3><ul><li>Tableau</li><li>SAP Analytics Cloud</li><li>Databricks</li><li>R</li><li>SQL (basic to intermediate)</li><li>Streamlit</li></ul></div>
+    <div class="srow"><h3><span>02</span>AI automation</h3><ul><li>Claude and Claude API</li><li>Agents</li><li>Claude skills</li><li>ETL automation</li><li>ElevenLabs</li></ul></div>
+    <div class="srow"><h3><span>03</span>Product and build</h3><ul><li>Scrum</li><li>Figma</li><li>Canva</li><li>Next.js</li><li>TypeScript</li><li>React</li><li>Git</li><li>API integration</li><li>AWS cloud</li></ul></div>
+  </section>
+
+  <section class="edu" id="education" aria-labelledby="ed-h">
+    <h2 id="ed-h">Education</h2>
+    <div class="erow"><div><b>National University of Singapore</b><span class="m">Computing</span></div>
+      <p>Bachelor of Science in Business Analytics. NUS Merit Scholar. Alice and Peter Tan Bursary.</p>
+      <div class="m">Aug 2023 – May 2027<br>CGPA <span class="ph">[PLACEHOLDER: figure, scale, OK to publish]</span></div></div>
+    <div class="erow"><div><b>University of Colorado Boulder</b><span class="m">Leeds School of Business</span></div>
+      <p>Student exchange. See <a href="#beyond">Beyond work</a>.</p>
+      <div class="m">Semester 1, AY2025/26</div></div>
+    <div class="erow"><div><b>Certificates</b></div>
+      <p>Exploring SAP Analytics Cloud (SAP, Sep 2025). AI4I® – AI Project Lifecycle (AI Singapore, Apr 2025). Data Visualisation and Communication with Tableau (Duke University, Oct 2024).</p>
+      <div class="m"></div></div>
+  </section>
+</div>
+
+<footer class="band contact" id="contact" aria-labelledby="ct-h">
+  <div class="wrap">
+    <span class="sec-n">Contact</span>
+    <h2 id="ct-h">Let’s <em>talk.</em></h2>
+    <a class="mail" href="#contact">Email</a>
+    <div class="cta">
+      <a class="btn primary" href="#contact">Email me</a>
+      <a class="btn" href="#cv" download>Download CV <span class="arrow">↓</span></a>
+      <a class="btn" href="https://www.linkedin.com/in/brandon-mok/">LinkedIn <span class="arrow">↗</span></a>
+    </div>
+    <p class="fine"><span>Singapore</span><span class="ph">[PLACEHOLDER: availability line, confirm what to show publicly]</span><span>CV file: <span class="ph">[PLACEHOLDER: which CV to publish]</span></span></p>
+  </div>
+</footer>
+
+</main>
+
+<nav class="mbar" aria-label="Contact">
+  <a class="btn primary" href="#contact">Email me</a>
+  <a class="btn" href="#cv" download>CV ↓</a>
+  <a class="btn" href="https://www.linkedin.com/in/brandon-mok/">LinkedIn</a>
+</nav>
+
+<script>
+/* tiny vanilla JS: skill filter + ?facts=1 for the plain view. Everything works without it. */
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.chip')),tiles=[].slice.call(document.querySelectorAll('.tile'));
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed',x===c)});
+    var f=c.dataset.f;tiles.forEach(function(t){t.classList.toggle('is-off',f!=='all'&&t.dataset.s.indexOf(f)<0)});
+  })});
+  var q=location.search.match(/filter=(\w+)/);if(q){var b=document.querySelector('.chip[data-f="'+q[1]+'"]');if(b)b.click()}
+  if(/facts=1/.test(location.search))document.getElementById('facts').checked=true;
+})();
+</script>
+</body>
+</html>

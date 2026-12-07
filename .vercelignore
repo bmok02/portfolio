@@ -1,0 +1,12 @@
+.git
+.vercel
+tools
+tools/
+README.md
+*.docx
+*.py
+*.mjs
+.DS_Store
+DESIGN.md
+SEO.md
+.gitignore
