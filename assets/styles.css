@@ -738,3 +738,33 @@ body:has(#facts:checked) .hero{grid-template-columns:7fr 5fr}
 @media (max-width:63.99rem){body:has(#facts:checked) .hero{grid-template-columns:1fr 300px}}
 @media (max-width:47.99rem){body:has(#facts:checked) .hero{grid-template-columns:1fr 88px}}
 body:has(#facts:checked) .toolkit,body:has(#facts:checked) .featured-media{display:none}
+
+/* ===== Restyle this site (AI theme, tools/theme.js + api/theme.js) ===== */
+.restyle{position:fixed;right:var(--s5);bottom:var(--s5);z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:var(--s3);font-family:var(--f-sans)}
+.restyle-toggle{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:500 14px/1 var(--f-sans);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.14)}
+.restyle-toggle span{color:var(--accent)}
+.restyle-toggle:hover,.restyle-toggle[aria-expanded="true"]{background:var(--ink);color:var(--paper)}
+.restyle-toggle:hover span,.restyle-toggle[aria-expanded="true"] span{color:inherit}
+.restyle-toggle:focus-visible,.restyle input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.restyle-panel{order:-1;width:min(360px,calc(100vw - 2 * var(--s5)));padding:var(--s5);background:var(--paper);color:var(--ink);border:1px solid var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.18)}
+.restyle-panel[hidden]{display:none}
+.restyle label{display:block;margin:0 0 var(--s3);font:500 14px/1.4 var(--f-sans);color:var(--ink)}
+.restyle-row{display:flex;gap:8px}
+.restyle input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--ink);background:var(--tile);color:var(--ink);font:400 16px/1.2 var(--f-sans)}
+.restyle input::placeholder{color:var(--muted)}
+.restyle .btn{min-height:44px;padding:0 18px}
+.restyle .btn:disabled{opacity:.55;cursor:progress}
+.restyle-ideas{display:flex;flex-wrap:wrap;gap:6px;margin:var(--s3) 0 0}
+.restyle-ideas .chip{min-height:32px;font-size:12.5px}
+.restyle-status{margin:var(--s3) 0 0;min-height:1.4em;font:500 12.5px/1.4 var(--f-mono);color:var(--muted)}
+.restyle-status:empty{display:none}
+.restyle-reset{margin-top:var(--s2);padding:0;border:0;background:none;color:var(--ink);font:500 13px/1.4 var(--f-sans);cursor:pointer;min-height:32px}
+.restyle-reset[hidden]{display:none}
+.restyle.is-busy .restyle-toggle span{display:inline-block;animation:restyleSpin 1.2s linear infinite}
+@keyframes restyleSpin{to{transform:rotate(360deg)}}
+.theming,.theming *{transition:background-color .5s ease,color .5s ease,border-color .5s ease !important}
+@media (max-width:47.99rem){
+  .restyle{right:var(--s3);bottom:84px}
+  .restyle-toggle{min-height:40px;padding:0 14px;font-size:13px}
+}
+@media print{.restyle{display:none}}

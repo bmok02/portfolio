@@ -54,6 +54,7 @@ head=f'''<!doctype html>
 <link rel="preload" href="/fonts/InstrumentSans-normal-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/styles.css">
+<script>try{{var c=localStorage.getItem("bm-theme-css");if(c){{var s=document.createElement("style");s.id="ai-theme";s.textContent=c;document.head.appendChild(s)}}}}catch(e){{}}</script>
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Person","name":"Brandon Mok","url":"{U}/","jobTitle":"AI Product Manager Intern","image":"{U}/assets/brandon-hero-square-720.jpg","description":"{PERSON_DESCRIPTION}",
@@ -534,15 +535,12 @@ tm = open('tools/tool-matrix-fragment.html').read()
 assert src.count('<section class="skills" id="skills" aria-labelledby="sk-h">')==1
 src = src.replace('  <section class="skills" id="skills" aria-labelledby="sk-h">', tm + '  <section class="skills" id="skills" aria-labelledby="sk-h">', 1)
 
-lc = open('tools/timeline-fragment.html').read()
-assert src.count('<section class="soft beyond" id="beyond" aria-labelledby="bw-h">')==1
-src = src.replace('<section class="soft beyond" id="beyond" aria-labelledby="bw-h">', lc + '\n<section class="soft beyond" id="beyond" aria-labelledby="bw-h">', 1)
-
 video_js = open('tools/tea-clip.js').read()
 if src.count('</script>\n</body>')!=1:
     raise SystemExit('script close not found')
 motion_js = open('tools/motion.js').read()
-src = src.replace('</script>\n</body>', video_js + '\n' + motion_js + '\n</script>\n</body>', 1)
+theme_js = open('tools/theme.js').read()
+src = src.replace('</script>\n</body>', video_js + '\n' + motion_js + '\n' + theme_js + '\n</script>\n</body>', 1)
 
 exec(open('tools/v9.py').read())
 
@@ -558,9 +556,9 @@ if STAGE_SITE:
         shutil.rmtree(dest)
     os.makedirs(dest, exist_ok=True)
     open(os.path.join(dest,'index.html'),'w').write(html)
-    for name in ('robots.txt','site.json','sitemap.xml','vercel.json'):
+    for name in ('robots.txt','site.json','sitemap.xml','vercel.json','package.json','package-lock.json'):
         shutil.copy2(name, os.path.join(dest,name))
-    for folder in ('assets','cv','fonts'):
+    for folder in ('assets','cv','fonts','api'):
         shutil.copytree(folder, os.path.join(dest,folder))
     print('staged', dest)
 print('ph count',len(re.findall(r'\[PLACEHOLDER',html)))

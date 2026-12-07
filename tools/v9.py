@@ -32,7 +32,7 @@ src = src.replace(hero, f'''<section class="hero" aria-labelledby="h1">
       <h1 id="h1">Brandon Mok<span class="stop">.</span></h1>
       {deck}
       <div class="hero-actions">
-        <a class="btn ink" href="#work">Selected work <span class="arrow">↓</span></a>
+        <a class="btn ink" href="#work">Featured <span class="arrow">↓</span></a>
         <a class="link" href="/cv/brandon-mok-cv.pdf" download>Download CV</a>
       </div>
       <p class="hero-meta">Based in Singapore</p>
@@ -83,7 +83,7 @@ featured = f'''
 src = src.replace(tea_tile, '\n', 1)
 sub('  <div class="filters" role="group" aria-label="Filter tiles by skill">',
     '  <section class="work" id="work" aria-labelledby="work-h">\n    '
-    + sechead(1, 'WORK', '<h2 id="work-h">Selected work</h2>')
+    + sechead(1, 'WORK', '<h2 id="work-h">Featured</h2>')
     + featured + '  <div class="filters" role="group" aria-label="Filter tiles by skill">')
 sub('''  </section>
 
@@ -160,13 +160,12 @@ sub('<section class="band" id="tea-case" aria-labelledby="tea-h" style="scroll-m
 # ---------- remaining numbered heads ----------
 sub('<h2 id="mb-h">More things I’ve built</h2>', sechead(4, 'MORE BUILDS', '<h2 id="mb-h">More things I’ve built</h2>'))
 sub('<div><span class="sec-n">Side quest</span><h2 id="sq-h">The AI agent team</h2></div>', '<div><p class="eyebrow">05 / SIDE QUEST</p><h2 id="sq-h">The AI agent team</h2></div>')
-sub('<h2 id="lc-h">The whole timeline</h2>', sechead(6, 'TIMELINE', '<h2 id="lc-h">The whole timeline</h2>', 'Aug 2023 → May 2027'))
-sub('<span class="sec-n">Off the clock</span>\n        <h2 id="bw-h">Beyond work</h2>', '<p class="eyebrow">07 / BEYOND WORK</p>\n        <h2 id="bw-h">Beyond work</h2>')
+sub('<span class="sec-n">Off the clock</span>\n        <h2 id="bw-h">Beyond work</h2>', '<p class="eyebrow">06 / BEYOND WORK</p>\n        <h2 id="bw-h">Beyond work</h2>')
 cut(r'<section class="tool-matrix viz" id="tool-matrix".*?</section>\s*')
 src = src.replace('href="#tool-matrix"', 'href="#skills"')
-sub('<h2 id="sk-h">Skills, by pillar</h2>', sechead(8, 'SKILLS', '<h2 id="sk-h">Skills, by pillar</h2>'))
-sub('<h2 id="ed-h">Education</h2>', sechead(9, 'EDUCATION', '<h2 id="ed-h">Education</h2>'))
-sub('<span class="sec-n">Contact</span>', '<p class="eyebrow">10 / CONTACT</p>')
+sub('<h2 id="sk-h">Skills, by pillar</h2>', sechead(7, 'SKILLS', '<h2 id="sk-h">Skills, by pillar</h2>'))
+sub('<h2 id="ed-h">Education</h2>', sechead(8, 'EDUCATION', '<h2 id="ed-h">Education</h2>'))
+sub('<span class="sec-n">Contact</span>', '<p class="eyebrow">09 / CONTACT</p>')
 sub('<p class="fine"><span>Singapore</span><span>Available from Feb 2027</span></p>',
     '<p class="fine"><span>Singapore</span><span>Available from Feb 2027</span></p>\n    <div class="fine-tools">' + facts.group(1) + '</div>')
 

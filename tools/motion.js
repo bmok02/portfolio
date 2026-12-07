@@ -49,5 +49,4 @@
     inView(el, function(){ if(!reduced) count(el); }, 0.5);
   });
   inView(document.getElementById('contact'), function(){ show('#contact'); });
-  inView(document.querySelector('.life-chart'), function(){ show('.life-chart'); });
 })();
