@@ -1,5 +1,7 @@
 # Brandon Mok portfolio
 
+**Live site:** [brandon-mok.vercel.app](https://brandon-mok.vercel.app/)
+
 Static HTML, CSS and a little JavaScript for https://brandon-mok.vercel.app.
 
 ## Build
