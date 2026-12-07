@@ -28,3 +28,10 @@ The look: calm, airy layout (inspired by akrout.me) with a newspaper identity: p
 - New images: set width/height (or aspect-ratio), give real alt text, export 1× and 2×, WebP plus JPG.
 - External links open in a new tab with rel="noopener"; strip utm_ tracking parameters.
 - Test at 360px and 1280px, with reduced motion and with JS off: no horizontal scroll, CLS 0.
+
+## Restyle this site (AI themes)
+- The rules above describe the default look. A visitor's Restyle theme deliberately overrides colours, the display and body faces, headline weight/case/tracking, corner radius, line weight, a background texture, the hero portrait treatment and section spacing.
+- Claude only chooses from fixed options (`api/theme.js` ENUMS); `tools/theme.js` maps each option to CSS. To add an option, add it in both places.
+- Theme display faces are self-hosted in `fonts/theme/` (SIL OFL) and declared in `fonts/fonts.css`; browsers download one only when a theme uses it.
+- New components must read the tokens (`--paper`, `--tile`, `--ink`, `--muted`, `--accent`, `--on-accent`, `--hair`, `--f-display`, `--f-sans`) rather than hard-coded values, or themes will skip them.
+- Check new layouts with a wide uppercase theme (the "midnight gallery" sample in `tools/dev-server.mjs`) at 390px: no horizontal scroll.

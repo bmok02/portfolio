@@ -3,3 +3,13 @@
 @font-face{font-family:'Fraunces';font-style:italic;font-weight:400 600;font-display:swap;src:url(/fonts/Fraunces-italic-2.woff2) format('woff2')}
 @font-face{font-family:'Fraunces';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/Fraunces-normal-3.woff2) format('woff2')}
 @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 600;font-display:swap;src:url(/fonts/InstrumentSans-normal-4.woff2) format('woff2')}
+/* Restyle themes only: browsers fetch these when a theme uses them. All SIL OFL (Google Fonts). */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/theme/InstrumentSerif-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/theme/InstrumentSerif-italic-400.woff2) format('woff2')}
+@font-face{font-family:'Bodoni Moda';font-style:normal;font-weight:400 900;font-display:swap;src:url(/fonts/theme/BodoniModa-normal-400-900.woff2) format('woff2')}
+@font-face{font-family:'Young Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/theme/YoungSerif-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Bricolage Grotesque';font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/theme/BricolageGrotesque-normal-200-800.woff2) format('woff2')}
+@font-face{font-family:'Syne';font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/theme/Syne-normal-400-800.woff2) format('woff2')}
+@font-face{font-family:'Unbounded';font-style:normal;font-weight:200 900;font-display:swap;src:url(/fonts/theme/Unbounded-normal-200-900.woff2) format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/theme/Silkscreen-normal-400.woff2) format('woff2')}
+@font-face{font-family:'Silkscreen';font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/theme/Silkscreen-normal-700.woff2) format('woff2')}

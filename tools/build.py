@@ -54,7 +54,7 @@ head=f'''<!doctype html>
 <link rel="preload" href="/fonts/InstrumentSans-normal-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/styles.css">
-<script>try{{var c=localStorage.getItem("bm-theme-css");if(c){{var s=document.createElement("style");s.id="ai-theme";s.textContent=c;document.head.appendChild(s)}}}}catch(e){{}}</script>
+<script>try{{var c=localStorage.getItem("bm-theme-v2-css");if(c){{var s=document.createElement("style");s.id="ai-theme";s.textContent=c;document.head.appendChild(s)}}}}catch(e){{}}</script>
 <script>document.documentElement.className='js'</script>
 <script type="application/ld+json">
 {{"@context":"https://schema.org","@type":"Person","name":"Brandon Mok","url":"{U}/","jobTitle":"AI Product Manager Intern","image":"{U}/assets/brandon-hero-square-720.jpg","description":"{PERSON_DESCRIPTION}",
@@ -407,10 +407,9 @@ sub('<div class="mrow"><b>Movie recommendation system</b><span>Collaborative, co
         <label class="fold-label" for="fold-movie"><span class="closed">Show details</span><span class="opened">Hide details</span></label>
         <div class="fold-body"><p>Collaborative filtering (user-based, item-based, hybrid), content-based filtering with SBERT embeddings, and a hybrid of the two. Neural collaborative filtering: MLP NCF, NeuMF combining GMF and MLP, and hybrid NCF with movie metadata via concatenation and gated fusion. LSTM models with softmax classification and with triplet loss for representation learning.</p></div>
     </div></div>''')
-sub('Gamified task manager: completed tasks grow virtual trees. Figma, HTML, CSS, JavaScript, Firebase.',
-    'Tasks that grow virtual trees.')
-sub('NUS Orbital · Apr – Aug 2024',
-    'Apr – Aug 2024 · <a href="https://github.com/bmok02/leafylist" rel="noopener" target="_blank">Code</a> · <a href="https://leafylist-milestone3.vercel.app/login.html" rel="noopener" target="_blank">Live</a>')
+# LeafyList removed from the projects list.
+sub('\n    <div class="mrow"><b>LeafyList</b><span>Gamified task manager: completed tasks grow virtual trees. Figma, HTML, CSS, JavaScript, Firebase.</span><span class="m">NUS Orbital · Apr – Aug 2024</span></div>',
+    '')
 
 # Prepared figure slot for Beijing dashboards (images not arrived; render nothing visible).
 sub(

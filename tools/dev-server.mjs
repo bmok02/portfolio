@@ -13,12 +13,17 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": 
   ".webm": "video/webm", ".pdf": "application/pdf", ".json": "application/json", ".txt": "text/plain", ".xml": "application/xml" };
 
 const theme = await import(path.join(ROOT, "api/theme.js"));
-const SAMPLES = [
-  { name: "Matcha Latte", paper: "#EEF1E4", tile: "#DFE6CF", ink: "#1F2A1A", muted: "#4E5A45", hair: "#BFC9AE", accent: "#4F7A28", on_accent: "#FFFFFF", accent_on_ink: "#B5D98A", display_font: "fraunces", body_font: "instrument" },
-  { name: "Midnight Tokyo", paper: "#0E1020", tile: "#181B33", ink: "#ECEBFF", muted: "#A9A8C8", hair: "#2C3052", accent: "#FF4FA3", on_accent: "#0E1020", accent_on_ink: "#C2185B", display_font: "grotesk", body_font: "system" },
-  { name: "90s Arcade", paper: "#121212", tile: "#1E1E1E", ink: "#F5F5F5", muted: "#BDBDBD", hair: "#333333", accent: "#39FF14", on_accent: "#121212", accent_on_ink: "#1B7F0A", display_font: "mono", body_font: "mono" },
-  { name: "Colorado Autumn", paper: "#F7EFE3", tile: "#EEDFC8", ink: "#2B1D12", muted: "#5E4A3A", hair: "#D8C3A5", accent: "#B24A12", on_accent: "#FFFFFF", accent_on_ink: "#F2A25C", display_font: "slab", body_font: "serif" },
-];
+const SAMPLES = {
+  "matcha latte": { name: "Matcha Latte", note: "Steamed milk, stone-ground green, a slow afternoon.", paper: "#EEF0E2", tile: "#DFE5CC", ink: "#1E2A18", muted: "#4C5A42", hair: "#C3CDB0", accent: "#4D7A26", on_accent: "#FFFFFF", accent_on_ink: "#B9DB8E",
+    display_font: "instrument_serif", body_font: "sans", headline_weight: "regular", headline_case: "as_written", headline_tracking: "tight", shape: "round", lines: "hairline", texture: "grain", photo: "warm", spacing: "airy" },
+  "90s arcade": { name: "Insert Coin", note: "Neon on black, scanlines humming, high score pending.", paper: "#0B0B14", tile: "#161626", ink: "#F2F2FF", muted: "#B4B4D0", hair: "#2B2B45", accent: "#39FF6A", on_accent: "#0B0B14", accent_on_ink: "#0E8A33",
+    display_font: "silkscreen", body_font: "mono", headline_weight: "bold", headline_case: "uppercase", headline_tracking: "normal", shape: "square", lines: "strong", texture: "scanlines", photo: "tinted", spacing: "compact" },
+  "colorado autumn": { name: "Aspen Gold", note: "Gold leaves, cold air, woodsmoke on the trail.", paper: "#F6EEDF", tile: "#EBDDC3", ink: "#2A1C10", muted: "#5D4936", hair: "#D6C1A0", accent: "#A8460F", on_accent: "#FFFFFF", accent_on_ink: "#F0A65E",
+    display_font: "young_serif", body_font: "serif", headline_weight: "regular", headline_case: "as_written", headline_tracking: "tight", shape: "soft", lines: "strong", texture: "ruled", photo: "warm", spacing: "regular" },
+  "midnight gallery": { name: "Midnight Gallery", note: "White walls gone dark, one spotlight left on.", paper: "#111111", tile: "#1C1C1C", ink: "#F4F1EA", muted: "#B9B4AA", hair: "#333333", accent: "#FF5A36", on_accent: "#111111", accent_on_ink: "#C2361A",
+    display_font: "syne", body_font: "sans", headline_weight: "black", headline_case: "uppercase", headline_tracking: "tight", shape: "pill", lines: "hairline", texture: "dots", photo: "mono", spacing: "airy" },
+};
+const ROTATE = Object.values(SAMPLES);
 let n = 0;
 
 function body(req) {
@@ -35,7 +40,8 @@ http.createServer(async (req, res) => {
     const raw = await body(req);
     if (MOCK && req.method === "POST") {
       await new Promise((r) => setTimeout(r, 900));
-      const t = theme.finish({ ...SAMPLES[n++ % SAMPLES.length] });
+      let p = ""; try { p = String(JSON.parse(raw || "{}").prompt || "").toLowerCase().trim(); } catch {}
+      const t = theme.finish({ ...(SAMPLES[p] || ROTATE[n++ % ROTATE.length]) });
       t.name += " (sample)";
       return wrapRes(res).status(200).json(t);
     }
