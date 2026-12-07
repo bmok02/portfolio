@@ -12,7 +12,7 @@ The look: calm, airy layout (inspired by akrout.me) with a newspaper identity: p
 ## Layout patterns
 - Section head: mono eyebrow "NN / NAME" in accent, h2 in Fraunces. Number sections in order; renumber if you add or remove one. Only add a standfirst line if it's true of everything in the section.
 - Header: wordmark left, nav centre (Work, About, Skills, Education, Contact), "Download CV" text link plus "Email me" filled accent button on the right.
-- Hero (7/5 split): eyebrow with red dot "AI PRODUCT MANAGER INTERN · GOVTECH"; h1 "Brandon Mok." with red full stop; deck line; buttons "Selected work ↓" (filled ink) and "Download CV" (text link); mono meta "Based in Singapore".
+- Hero (7/5 split): eyebrow with red dot "AI PRODUCT MANAGER INTERN · GOVTECH"; h1 "Brandon Mok." with red full stop; deck line; buttons "Featured ↓" (filled ink) and "Download CV" (text link); mono meta "Based in Singapore".
   - Photo: square colour crop `brandon-hero-square-360/720`, max 360px, aspect-ratio 1/1, 1px ink border, mono caption "Evergreen, Colorado" (12px, muted, 8px above) on desktop only.
   - Phones: 88×88 square (`176/264` files) right of the h1, no caption. h1 stays the LCP element.
   - Alt: "Brandon Mok smiling by a lake in Evergreen, Colorado, wearing a cream fleece and a backpack".
