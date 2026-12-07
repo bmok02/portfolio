@@ -539,7 +539,8 @@ if src.count('</script>\n</body>')!=1:
     raise SystemExit('script close not found')
 motion_js = open('tools/motion.js').read()
 theme_js = open('tools/theme.js').read()
-src = src.replace('</script>\n</body>', video_js + '\n' + motion_js + '\n' + theme_js + '\n</script>\n</body>', 1)
+sections_js = open('tools/sections.js').read()
+src = src.replace('</script>\n</body>', video_js + '\n' + motion_js + '\n' + theme_js + '\n' + sections_js + '\n</script>\n</body>', 1)
 
 exec(open('tools/v9.py').read())
 

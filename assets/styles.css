@@ -777,3 +777,17 @@ body:has(#facts:checked) .toolkit,body:has(#facts:checked) .featured-media{displ
   .restyle-panel{width:calc(100vw - 2 * var(--s3))}
 }
 @media print{.restyle{display:none}}
+
+/* Section drop-downs (tools/sections.js): the heading is the toggle. */
+.sec-toggle{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:.35em;cursor:pointer;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;border-radius:4px}
+.sec-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.sec-chev{flex:none;width:.6em;height:.6em;min-width:12px;min-height:12px;color:var(--accent);transition:transform .25s ease}
+.sec-toggle[aria-expanded="false"] .sec-chev{transform:rotate(-90deg)}
+.sec-toggle:hover .sec-chev{transform:translateY(2px)}
+.sec-toggle[aria-expanded="false"]:hover .sec-chev{transform:rotate(-90deg) translateX(-2px)}
+[data-fold][hidden]{display:none!important}
+.is-folded .sec-head{margin-bottom:0}
+.is-folded.more,.is-folded.quest{padding-bottom:0}
+.is-folded.edu{padding-bottom:var(--s7)}
+.beyond.is-folded .grid2{grid-template-columns:1fr}
+@media (prefers-reduced-motion:reduce){.sec-chev{transition:none}}
