@@ -740,7 +740,7 @@ body:has(#facts:checked) .hero{grid-template-columns:7fr 5fr}
 body:has(#facts:checked) .toolkit,body:has(#facts:checked) .featured-media{display:none}
 
 /* GovTech team photo */
-.team-photo{margin:20px 0 0;max-width:560px}
+.team-photo{margin:20px 0 0;max-width:360px}
 .team-photo img{display:block;width:100%;height:auto;border:1px solid var(--ink)}
 .team-photo figcaption{margin-top:8px;font:500 12px/1.45 var(--f-mono);color:var(--muted)}
 @media print{.team-photo{break-inside:avoid}}

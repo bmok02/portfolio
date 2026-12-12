@@ -550,16 +550,16 @@ src = src.replace('</script>\n</body>', video_js + '\n' + motion_js + '\n' + the
 exec(open('tools/v9.py').read())
 
 # GovTech: team photo from the Discover Showcase, placed under the role block.
-_gt_photo = ('\n      <figure class="team-photo"><picture><source type="image/webp" srcset="/assets/discover-showcase-640.webp 640w, /assets/discover-showcase-1280.webp 1280w" sizes="(max-width:47.99rem) 100vw, 560px">'
-  '<img src="/assets/discover-showcase-1280.jpg" srcset="/assets/discover-showcase-640.jpg 640w, /assets/discover-showcase-1280.jpg 1280w" sizes="(max-width:47.99rem) 100vw, 560px" width="1280" height="960" loading="lazy" decoding="async" '
+_gt_photo = ('\n      <figure class="team-photo"><picture><source type="image/webp" srcset="/assets/discover-showcase-640.webp 640w, /assets/discover-showcase-1280.webp 1280w" sizes="(max-width:47.99rem) 100vw, 360px">'
+  '<img src="/assets/discover-showcase-1280.jpg" srcset="/assets/discover-showcase-640.jpg 640w, /assets/discover-showcase-1280.jpg 1280w" sizes="(max-width:47.99rem) 100vw, 360px" width="1280" height="960" loading="lazy" decoding="async" '
   'alt="My GovTech team in green Discover Showcase shirts, kneeling around the DG Level Up poster and sign at our booth, with a box of snacks."></picture>'
   '<figcaption>My team at Discover Showcase 2026, GovTech\'s agency-wide programme. We showcased our AI upskilling programme, DG Level Up.</figcaption></figure>')
 _gt_end = '</ul></div></div></div>\n    </div>\n  </article>\n\n  <article class="case" id="synapxe"'
 assert src.count(_gt_end)==1
 src = src.replace(_gt_end, '</ul></div></div></div>' + _gt_photo + '\n    </div>\n  </article>\n\n  <article class="case" id="synapxe"',1)
 # Aquarii BD: meeting photo under the role block.
-_aq_photo = ('\n      <figure class="team-photo"><picture><source type="image/webp" srcset="/assets/aquarii-meeting-640.webp 640w, /assets/aquarii-meeting-1280.webp 1280w" sizes="(max-width:47.99rem) 100vw, 560px">'
-  '<img src="/assets/aquarii-meeting-1280.jpg" srcset="/assets/aquarii-meeting-640.jpg 640w, /assets/aquarii-meeting-1280.jpg 1280w" sizes="(max-width:47.99rem) 100vw, 560px" width="1280" height="960" loading="lazy" decoding="async" '
+_aq_photo = ('\n      <figure class="team-photo"><picture><source type="image/webp" srcset="/assets/aquarii-meeting-640.webp 640w, /assets/aquarii-meeting-1280.webp 1280w" sizes="(max-width:47.99rem) 100vw, 360px">'
+  '<img src="/assets/aquarii-meeting-1280.jpg" srcset="/assets/aquarii-meeting-640.jpg 640w, /assets/aquarii-meeting-1280.jpg 1280w" sizes="(max-width:47.99rem) 100vw, 360px" width="1280" height="960" loading="lazy" decoding="async" '
   'alt="Six people standing in front of a gold relief crest and Cambodian flags at the Ministry of Education, Youth and Sport in Phnom Penh."></picture>'
   '<figcaption>Meeting with His Excellency Dr. Om Romny, Secretary of State, MoEYS, and His Excellency Dr. Seng Sopheap, President of the National Institute of Posts, Telecoms and ICT and Cambodia Academy of Digital Technology (CADT). The conversation centred on AI\'s transformative role in education.</figcaption></figure>')
 _aq_end = '</ul></div></div></div>\n    </div>\n  </article>\n\n  <section class="more"'
